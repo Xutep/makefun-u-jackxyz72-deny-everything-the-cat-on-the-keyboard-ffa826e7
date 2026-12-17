@@ -450,7 +450,9 @@ def png_bytes(rgb):
 def main():
     scene()
     data = png_bytes(downsample())
-    out_dir = "/output" if os.path.isdir("/output") else "."
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or (
+        "/output" if os.path.isdir("/output") else ".")
+    os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.png")
     with open(path, "wb") as fh:
         fh.write(data)
